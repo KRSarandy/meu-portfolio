@@ -372,16 +372,7 @@ html[data-theme="light"] .icon-moon { display: block; }
 .avatar {
   width: 100%; height: 100%;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-head);
-  font-size: 2.6rem;
-  font-weight: 700;
-  background: var(--bg-soft);
-  color: transparent;
-  background-image: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
+  object-fit: cover;
 }
 
 .avatar-info { display: flex; flex-direction: column; gap: 6px; }
