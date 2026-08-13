@@ -6,8 +6,8 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/kau%C3%A3-rocha-sarandy-a7b17b376",
   email: "krsarandy@gmail.com",
   projects: {
-    linux: "https://github.com/KRSarandy/automacao-tarefas-linux",
-    estoque: "https://github.com/KRSarandy/sistema-gestao-estoque",
+    linux: "https://github.com/KRSarandy/automacao-linux",
+    estoque: "https://github.com/KRSarandy/gestao-estoque",
     dashboard: "https://github.com/KRSarandy/dashboard-produtividade",
   },
 };
