@@ -5,6 +5,11 @@ const CONFIG = {
   github: "https://github.com/KRSarandy",
   linkedin: "https://www.linkedin.com/in/kau%C3%A3-rocha-sarandy-a7b17b376",
   email: "krsarandy@gmail.com",
+  projects: {
+    linux: "https://github.com/KRSarandy/automacao-tarefas-linux",
+    estoque: "https://github.com/KRSarandy/sistema-gestao-estoque",
+    dashboard: "https://github.com/KRSarandy/dashboard-produtividade",
+  },
 };
 
 const ROLES = [
@@ -29,10 +34,18 @@ function setupSocialLinks() {
   linkedin.forEach((el) => el && (el.href = CONFIG.linkedin));
   email.forEach((el) => el && (el.href = `mailto:${CONFIG.email}`));
 
-  document.querySelectorAll(".project-link").forEach((el) => {
-    el.href = CONFIG.github;
-    el.target = "_blank";
-    el.rel = "noopener";
+  const projectLinks = {
+    linkProjLinux: CONFIG.projects.linux,
+    linkProjEstoque: CONFIG.projects.estoque,
+    linkProjDashboard: CONFIG.projects.dashboard,
+  };
+  Object.entries(projectLinks).forEach(([id, url]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.href = url;
+      el.target = "_blank";
+      el.rel = "noopener";
+    }
   });
 }
 
