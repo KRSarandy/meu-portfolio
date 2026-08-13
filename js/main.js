@@ -6,9 +6,12 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/kau%C3%A3-rocha-sarandy-a7b17b376",
   email: "krsarandy@gmail.com",
   projects: {
+    jogo: "https://github.com/KRSarandy/Jogo-de-adivinhar",
+    siteTech: "https://github.com/KRSarandy/site-contec",
     linux: "https://github.com/KRSarandy/automacao-linux",
     estoque: "https://github.com/KRSarandy/gestao-estoque",
     dashboard: "https://github.com/KRSarandy/dashboard-produtividade",
+    portfolio: "https://github.com/KRSarandy/meu-portfolio",
   },
 };
 
@@ -34,14 +37,9 @@ function setupSocialLinks() {
   linkedin.forEach((el) => el && (el.href = CONFIG.linkedin));
   email.forEach((el) => el && (el.href = `mailto:${CONFIG.email}`));
 
-  const projectLinks = {
-    linkProjLinux: CONFIG.projects.linux,
-    linkProjEstoque: CONFIG.projects.estoque,
-    linkProjDashboard: CONFIG.projects.dashboard,
-  };
-  Object.entries(projectLinks).forEach(([id, url]) => {
-    const el = document.getElementById(id);
-    if (el) {
+  document.querySelectorAll("[data-project]").forEach((el) => {
+    const url = CONFIG.projects[el.dataset.project];
+    if (url) {
       el.href = url;
       el.target = "_blank";
       el.rel = "noopener";
